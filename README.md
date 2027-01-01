@@ -1,79 +1,51 @@
-# XyGrib - Weather Forecast Visualization
-Fork of zyGrib-8.0.1 under a new name and a new home https://opengribs.org
+# XyGrib — Ocean Currents
 
-Changes in version 1.2.8
-- Chinese translation added. Thanks to 张 树奎
+An independent development of [XyGrib](https://github.com/frfa/XyGrib), focused on integrating ocean-current forecast downloads into the existing desktop application.
 
-Changes in version 1.2.6
-- Macbook touchpad zooming of map issue fixed
-- Belgium NMC opendata gribs can now be read by XyGrib
-- GFS reflectivity added
-- ECMWF ERA5 reanalysis data can now be read
-- NOADD GFS Ensemble model can now be read
-- Improvements in wave display
-- utf-8 characters in file paths should be readable
-- Many behind the scenes improvements and bug fixes
+## Upstream and project lineage
 
-Changes in version 1.2.4
-- New feature - Arome 0.025 deg regional model has been added covering all of France and neigbouring areas
-- Grib grid only shown if there is weather display selected and if zoom factor allows it (no more black out)
-- Many code improvements thanks to Didier
-- Bug fixes including crashes on closing POI Editor or opening MeteoTable
+This repository takes its intended upstream baseline from [frfa/XyGrib](https://github.com/frfa/XyGrib), a fork of the XyGrib project maintained by the OpenGribs community, itself descended from zyGrib.
 
+The upstream project's authorship, copyright notices, and licence must be preserved. This repository is an independent development and is not an official OpenGribs or upstream release.
 
-Changes in version 1.2.2 :
-- New feature - Gust color map that can show absolute gust velocity values or relative (delta) values above the wind speed. Absolute gust velocity is the default. This can be changed in the weather options sub-menu.
-- Transparency added to lowest color values for Precipitation, CAPE, Reflectivity, Gust (delta) and Snow. This improves the color overlay displays.
-- Functionality for viewing non-global model coverage is improved and now zooms on the shaded area.
-- Cloud display problems with ICON gribs is fixed.
-- Enforcement of minimum area for grib requests is fixed. "Bad Request" errors are no longer returned on very small area requests.
-- Several other bugs were fixed and several code stability improvements were included.
+## Scope
 
+The initial integration targets:
 
-Changes in version 1.2.0 :
-- Major enhancement to Grib Server and to XyGrib with the addition of large area regional models. These include NAM (CONUS, Central America & Carribean, Pacific & Hawai), ICON-EU and Arpege-EU.
-- ECMWF added to global models albeit a limited free public release of the model including some surface and altitude data at 0.5 deg resolution and 24hr temporal resolution.
-- Bug fixes
-- Many maintenance improvements on stability and speed (Thanks to Didier)
+- **HYCOM** ocean forecast data.
+- **NOAA/NCEP RTOFS** ocean forecast data.
 
+The intended workflow is to add ocean-current model selection to XyGrib's existing desktop download dialog, request geographically limited forecast data where supported, convert the source U/V current components into GRIB1 fields accepted by XyGrib, and deliver the result through the application's existing GRIB provider interface.
 
-Changes in version 1.1.2 :
-- Mainly bug fixes regarding the saving of settings and a few others
-- New installer system applied now to Mac OS
-- Native menu system now used on Mac OS (Thanks to Theeko)
+The initial scope is surface current U/V components only. Other ocean parameters are outside the initial implementation.
 
+## Development status
 
-Changes in version 1.1.1 :
-- Build system changed from qmake to cmake (Thanks to Pavel Kalian)
-- Major clean up and improvements to code and stability (Thanks to Didier)
-- Jpeg2000 compression in Grib files is now working properly. Wave data on the grib server will included this compression soon. (Thanks to Didier)
-- Application and data have been separated. The app goes to where application should be installed and static data goes to where applicaiton data needs should be located.
-- New installer system for binaries. The installer downloads app and static data from an online repository. Installation includes optional install of high resolution maps. It also installs a maintenance tool that can be used to install updates, add/remove components or uninstall all.
+The provider architecture and integration points have been reviewed. Implementation and end-to-end validation are still in progress; no claim is made here that HYCOM or RTOFS downloads are already operational in this repository.
 
+Planned development sequence:
 
-Changes in version 1.1.0 :
-- Interactive GRIB downloads is now from the OpenGribs' on-the-fly grib server with
-  multiple models to choose from. These include: GFS, ICON and Arpege Global model
-  and WW3, GWAM and EWAM wave models.
-- Opened the filter logic of accepting only gribs from recognized sources. 
-  Now any valid grib file can be read.
-- Improvements in the use of alternate parameters for the same result such as
-  Total Precipitation and Precipitation Rate.
-- A startup check for new versions is now build-in. This can also be performed
-  from the help menu group.
-- Significant cleaning up of the code
-- Hebrew language was added
-- Select/Pan toggle (Thanks to Andrew Tseng)
+1. Establish the exact upstream source baseline.
+2. Integrate and validate HYCOM.
+3. Add ocean-current controls to the download dialog and provider dispatch.
+4. Validate downloaded GRIB1 U/V fields through the application.
+5. Integrate and validate RTOFS.
+6. Document build requirements, data provenance, and limitations.
 
+## Credits
 
-Changes in version 1.0.1 :
-- Addition of new meteorological parameter 'Composite Simulated Reflectivity'. This supports visualisation of severe convection
-- Inclusion of DWD ICON gribs
-- Addition of Grib2 handling for wave data
-- Enabling of Gusts at both surface or 10 meters
-- Name change of the application to XyGrib
-- Inclusion of Norwegian Meteorological Institute and NRK Gribs
-- Inclusion of German Hydrographic Office current gribs
-- Switchable dark/light skin (in Options menu)
-- Help points to Wiki (WIP)
+- **zyGrib** — Original GRIB weather visualisation project.
+- **OpenGribs contributors** — Continued development of XyGrib and the upstream application.
+- **frfa** — Maintainer of the [frfa/XyGrib](https://github.com/frfa/XyGrib) upstream fork used as the intended source baseline, including its direct-provider architecture.
+- **HYCOM** — Ocean modelling system and data providers, intended as a source of ocean-current forecast data.
+- **NOAA / NCEP** — Producers of the Real-Time Ocean Forecast System (RTOFS), intended as a source of ocean-current forecast data.
 
+Credits for individual code contributions and data products will be expanded as specific components are incorporated. Data-source acknowledgement does not imply endorsement by HYCOM, NOAA, NCEP, OpenGribs, or upstream maintainers.
+
+## Licence
+
+The intended application codebase is licensed under the **GNU General Public License v3.0 (GPL-3.0)**, consistent with the upstream XyGrib project. The upstream licence text and all inherited copyright and attribution notices must be retained when the upstream source is imported. Newly added files must carry appropriate notices and be distributed compatibly with GPL-3.0.
+
+## Forecast disclaimer
+
+Ocean-current forecasts are numerical model output, not observations or navigational instructions. Coverage, resolution, update frequency, and accuracy depend on the data provider. Use appropriate independent navigation information and seamanship when making decisions at sea.
