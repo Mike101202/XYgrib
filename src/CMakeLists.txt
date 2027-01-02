@@ -142,6 +142,7 @@ add_executable(${CMAKE_PROJECT_NAME} WIN32 MACOSX_BUNDLE ${XYGRIB_SRCS} ${xygrib
 # would leave the checkboxes without a checkmark).
 qt_add_resources(${CMAKE_PROJECT_NAME} "ocean_downloader"
     PREFIX "/scripts"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/providers"
     FILES "${CMAKE_CURRENT_SOURCE_DIR}/providers/grib_downloader.sh")
 
 qt_add_resources(${CMAKE_PROJECT_NAME} "stylesheet_images"
