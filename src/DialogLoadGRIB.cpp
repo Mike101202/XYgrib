@@ -1833,7 +1833,7 @@ void DialogLoadGRIB::slotParameterUpdated ()
     if (aromeCombo)
         mfwamEstimateMB = estKB / 1024.0;
 
-    if (estimate == 0 || (!mfDirect && !mfwamDirect && estKB > maxKB))
+    if ((!oceanOnly && estimate == 0) || (!oceanOnly && !mfDirect && !mfwamDirect && estKB > maxKB))
         btOK->setEnabled(false);
     else
         btOK->setEnabled(true);
@@ -2256,7 +2256,7 @@ QFrame *DialogLoadGRIB::createFrameButtonsZone(QWidget *parent)
     cbOceanModel->addItem(tr("HYCOM"), "HYCOM");
     cbOceanModel->addItem(tr("NOAA RTOFS"), "RTOFS");
     cbOceanModel->setCurrentIndex(Util::getSetting("downloadOceanModel", 0).toInt() == 1 ? 1 : 0);
-    chkOceanCurrents = new QCheckBox(tr("Download surface ocean currents (U/V)"), this);
+    chkOceanCurrents = new QCheckBox(tr("Download surface ocean currents (separate GRIB1 file)"), this);
     chkOceanCurrents->setChecked(Util::getSetting("downloadOceanCurrents", false).toBool());
     QLabel* atmLabel = new QLabel;
     atmLabel->setText(tr("Atmospheric Model :"));
