@@ -131,6 +131,8 @@ DialogLoadGRIB::DialogLoadGRIB (QNetworkAccessManager *netManager, QWidget *pare
 
     connect(cbModel, SIGNAL(activated(int)), this,  SLOT(slotAtmModelSettings()));
     connect(cbWvModel, SIGNAL(activated(int)), this,  SLOT(slotWaveModelSettings()));
+    connect(cbOceanModel, SIGNAL(activated(int)), this, SLOT(slotParameterUpdated()));
+    connect(chkOceanCurrents, SIGNAL(stateChanged(int)), this, SLOT(slotParameterUpdated()));
 
     connect(cbResolution, SIGNAL(activated(int)), this,  SLOT(slotParameterUpdated()));
     connect(cbInterval, SIGNAL(activated(int)), this,  SLOT(slotParameterUpdated()));
@@ -358,6 +360,8 @@ void DialogLoadGRIB::saveParametersSettings ()
 
 	h.insert("downloadIndModel", cbModel->currentIndex());
     h.insert("downloadIndWaveModel", cbWvModel->currentIndex());
+    h.insert("downloadOceanModel", cbOceanModel->currentIndex());
+    h.insert("downloadOceanCurrents", chkOceanCurrents->isChecked());
 
     h.insert("downloadIndResolution", cbResolution->currentIndex());
     h.insert("downloadIndInterval",  cbInterval->currentIndex());
@@ -1896,7 +1900,9 @@ void DialogLoadGRIB::slotBtOK()
                     chkWaveSwell->isChecked(),
                     chkWaveWind->isChecked(),
                     chkWaveTotal->isEnabled() && chkWaveTotal->isChecked(),
-                    chkWaveModelWind->isEnabled() && chkWaveModelWind->isChecked()
+                    chkWaveModelWind->isEnabled() && chkWaveModelWind->isChecked(),
+                    cbOceanModel->currentData().toString(),
+                    chkOceanCurrents->isChecked()
 
 				);
 }
@@ -2246,6 +2252,12 @@ QFrame *DialogLoadGRIB::createFrameButtonsZone(QWidget *parent)
     tgrid = new QGridLayout(ftmp);
     assert(tgrid);
     tgrid->setContentsMargins (0,0,0,0);
+    cbOceanModel = new QComboBox(this);
+    cbOceanModel->addItem(tr("HYCOM"), "HYCOM");
+    cbOceanModel->addItem(tr("NOAA RTOFS"), "RTOFS");
+    cbOceanModel->setCurrentIndex(Util::getSetting("downloadOceanModel", 0).toInt() == 1 ? 1 : 0);
+    chkOceanCurrents = new QCheckBox(tr("Download surface ocean currents (U/V)"), this);
+    chkOceanCurrents->setChecked(Util::getSetting("downloadOceanCurrents", false).toBool());
     QLabel* atmLabel = new QLabel;
     atmLabel->setText(tr("Atmospheric Model :"));
     atmLabel->setStyleSheet("font-weight: bold; color:orange;");
@@ -2259,6 +2271,9 @@ QFrame *DialogLoadGRIB::createFrameButtonsZone(QWidget *parent)
     wvLabel->setStyleSheet("font-weight: bold; color:orange;");
     tgrid->addWidget( wvLabel, 0, 2, Qt::AlignRight);
     tgrid->addWidget( cbWvModel, 0, 3);
+    tgrid->addWidget(new QLabel(tr("Ocean currents:")), 1, 0, Qt::AlignRight);
+    tgrid->addWidget(cbOceanModel, 1, 1);
+    tgrid->addWidget(chkOceanCurrents, 1, 2, 1, 2);
     lay->addWidget( ftmp);
 
 

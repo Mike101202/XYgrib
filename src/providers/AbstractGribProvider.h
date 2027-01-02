@@ -14,6 +14,8 @@ XyGrib: meteorological GRIB file viewer
 
 struct GribRequestParams {
     QString atmModel;
+    QString oceanModel;
+    bool oceanCurrents = false;
     float x0, y0, x1, y1;
     float resolution;
     int interval;

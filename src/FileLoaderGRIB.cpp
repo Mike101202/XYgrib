@@ -26,6 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "providers/MfwamProvider.h"
 #include "providers/MfwamComboProvider.h"
 #include "providers/LegacyProxyProvider.h"
+#include "providers/OceanCurrentProvider.h"
 #include "Util.h"
 
 FileLoaderGRIB::FileLoaderGRIB (QNetworkAccessManager *manager, QWidget *parent)
@@ -81,7 +82,9 @@ void FileLoaderGRIB::getGribFile(
         bool swell,
         bool wwav,
         bool wtot,
-        bool wvwind
+        bool wvwind,
+        const QString& oceanModel,
+        bool oceanCurrents
 	)
 {
     GribRequestParams params;
@@ -121,6 +124,8 @@ void FileLoaderGRIB::getGribFile(
     params.wwav = wwav;
     params.wtot = wtot;
     params.wvwind = wvwind;
+    params.oceanModel = oceanModel;
+    params.oceanCurrents = oceanCurrents;
 
     if (activeProvider) {
         activeProvider->deleteLater();
@@ -129,7 +134,9 @@ void FileLoaderGRIB::getGribFile(
 
     bool useProxy = Util::getSetting("useLegacyProxyServer", false).toBool();
 
-    if (useProxy) {
+    if (OceanCurrentProvider::handles(oceanModel, oceanCurrents)) {
+        activeProvider = new OceanCurrentProvider(networkManager, this);
+    } else if (useProxy) {
         activeProvider = new LegacyProxyProvider(networkManager, this);
     } else if (DwdWaveProvider::handles(atmModel, wvModel)) {
         // Wave-only request of a DWD model (GWAM/EWAM)

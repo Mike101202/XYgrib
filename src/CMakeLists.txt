@@ -38,6 +38,7 @@ providers/MeteoFranceProvider.h
 providers/MfwamComboProvider.h
 providers/MfwamProvider.h
 providers/LegacyProxyProvider.h
+providers/OceanCurrentProvider.h
 Grib2Record.h
 GribAnimator.h
 GribPlot.h
@@ -99,6 +100,7 @@ providers/MeteoFranceProvider.cpp
 providers/MfwamComboProvider.cpp
 providers/MfwamProvider.cpp
 providers/LegacyProxyProvider.cpp
+providers/OceanCurrentProvider.cpp
 Grib2Record.cpp
 GribAnimator.cpp
 GribPlot.cpp
@@ -138,6 +140,10 @@ add_executable(${CMAKE_PROJECT_NAME} WIN32 MACOSX_BUNDLE ${XYGRIB_SRCS} ${xygrib
 # Images the stylesheet needs, built into the program so they do not depend
 # on where the data directory is (a data directory from an older version
 # would leave the checkboxes without a checkmark).
+qt_add_resources(${CMAKE_PROJECT_NAME} "ocean_downloader"
+    PREFIX "/scripts"
+    FILES "${CMAKE_CURRENT_SOURCE_DIR}/providers/grib_downloader.sh")
+
 qt_add_resources(${CMAKE_PROJECT_NAME} "stylesheet_images"
     PREFIX "/img"
     BASE "${CMAKE_SOURCE_DIR}/data/img"

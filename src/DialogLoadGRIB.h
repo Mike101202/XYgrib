@@ -86,6 +86,8 @@ class DialogLoadGRIB : public DialogBoxBase
         QComboBox *cbResolution;
         QComboBox *cbModel;
         QComboBox *cbWvModel;
+        QComboBox *cbOceanModel;
+        QCheckBox *chkOceanCurrents;
         QComboBox *cbInterval;
         QComboBox *cbDays;
         QComboBox *cbRunCycle;

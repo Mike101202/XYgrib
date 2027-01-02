@@ -55,7 +55,9 @@ class FileLoaderGRIB : public QObject, FileLoader
                 bool swell,
                 bool wwav,
                 bool wtot,
-                bool wvwind
+                bool wvwind,
+                const QString& oceanModel,
+                bool oceanCurrents
             );
         void stop();
         void abort();
