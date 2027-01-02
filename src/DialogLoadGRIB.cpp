@@ -1813,6 +1813,9 @@ void DialogLoadGRIB::slotParameterUpdated ()
     // ICON-EU or ICON alone (DwdIconProvider, also straight from DWD;
     // pressure levels and Skew-T data make bigger files).
     // ECMWF open data likewise (EcmwfProvider).
+    const bool oceanOnly = chkOceanCurrents->isChecked();
+    if (oceanOnly)
+        sizeMsg = tr("Surface ocean-current U/V download (separate GRIB1 file)");
     const double maxKB = (dwdDirect || dwdCombo || iconDirect || ecmwfDirect) ? 102400 : 51200;
     // MFWAM: the size is what is downloaded and has no cap; a large request
     // is confirmed in slotBtOK()
